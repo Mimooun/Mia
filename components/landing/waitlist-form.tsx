@@ -16,9 +16,10 @@ export default function WaitlistForm() {
     const firstName = fd.get('firstName') as string
     const email     = fd.get('email')     as string
     const phone     = fd.get('phone')     as string
+    const newsletter = fd.get('newsletter') === 'on'
 
     startTransition(async () => {
-      const result = await joinWaitlist({ firstName, email, phone: phone || undefined })
+      const result = await joinWaitlist({ firstName, email, phone: phone || undefined, newsletter })
       if (result.success) {
         setSuccess(true)
       } else {
@@ -92,6 +93,19 @@ export default function WaitlistForm() {
           className={inputClass}
           style={inputStyle}
         />
+
+        {/* Newsletter (facultatif) */}
+        <label className="flex items-start gap-2 text-left text-xs cursor-pointer"
+               style={{ color: 'rgba(255,255,255,0.55)' }}>
+          <input
+            name="newsletter"
+            type="checkbox"
+            disabled={isPending}
+            className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer"
+            style={{ accentColor: 'var(--mia-purple)' }}
+          />
+          <span>Je souhaite aussi recevoir la newsletter MIA Académie (désinscription possible à tout moment).</span>
+        </label>
 
         {/* Submit */}
         <button
